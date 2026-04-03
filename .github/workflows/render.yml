@@ -1,0 +1,22 @@
+name: Render Manim
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Manim
+        run: pip install manim
+
+      - name: Render
+        run: manim -pqh main.py LogTransform
+
+      - name: Upload video
+        uses: actions/upload-artifact@v3
+        with:
+          name: video
+          path: media/videos/
